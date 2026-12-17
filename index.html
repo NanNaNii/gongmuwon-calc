@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>2026 공무원 봉급표·실수령액 계산기 | 연가보상비·출장여비 계산</title>
+<meta name="description" content="2026년 인사혁신처 봉급표 기준 9급~5급 호봉별 월급과 실수령액을 계산합니다. 정근수당·정액급식비 16만 원·직급보조비·초과근무수당, 연가보상비, 국내 출장 여비(관내·관외)까지 무료로 확인하세요. 설치·로그인 없이 브라우저에서 바로 계산됩니다.">
+<meta name="keywords" content="2026 공무원 봉급표, 공무원 실수령액 계산기, 9급 1호봉 월급, 공무원 월급 계산, 연가보상비 계산기, 출장여비 계산, 정근수당, 정액급식비, 직급보조비, 초과근무수당 단가">
+<meta name="author" content="공무원 계산기">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0e2440">
+<meta name="format-detection" content="telephone=no">
+
+<!-- ▼ 배포 후 실제 도메인으로 교체하세요 (canonical / og:url / sitemap.xml 동일) -->
+<link rel="canonical" href="https://nannanii.github.io/gongmuwon-calc/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="공무원 계산기">
+<meta property="og:title" content="2026 공무원 봉급표·실수령액 계산기">
+<meta property="og:description" content="2026년 봉급표로 9급~5급 호봉별 실수령액, 연가보상비, 국내 출장 여비를 한 화면에서 계산합니다.">
+<meta property="og:url" content="https://nannanii.github.io/gongmuwon-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 공무원 봉급표·실수령액 계산기">
+<meta name="twitter:description" content="2026년 봉급표 기준 봉급·수당·공제를 반영한 예상 실수령액과 연가보상비·출장여비 계산기.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2f57'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial,sans-serif' font-size='16' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EA%B3%B5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- ============================================================
+     구조화 데이터 (검색 결과 리치 스니펫)
+     - WebApplication : 무료 계산기
+     - FAQPage        : 아래 본문의 자주 묻는 질문과 같은 내용
+     - BreadcrumbList
+     배포 후 url 값을 실제 도메인으로 바꿔 주세요.
+     ============================================================ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://nannanii.github.io/gongmuwon-calc/#app",
+      "name": "2026 공무원 봉급·실수령액 계산기",
+      "url": "https://nannanii.github.io/gongmuwon-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "description": "2026년 공무원보수규정 봉급표를 기준으로 9급~5급 호봉별 월 실수령액, 연가보상비, 국내 출장 여비를 계산하는 무료 웹 계산기입니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "2026년 공무원 봉급표(9급~5급, 1~최고호봉) 내장",
+        "정근수당·정액급식비·직급보조비·가족수당·시간외근무수당 계산",
+        "공무원연금 기여금·건강보험·장기요양·소득세 공제 추정",
+        "연가보상비(6월 30일분·12월 31일 정산) 계산",
+        "대우공무원수당·특수직무수당·급여 포함 연가보상비 반영",
+        "세금적용률(80%·100%·120%)과 기타공제를 넣어 실제 명세서 금액 재현",
+        "국내 출장 여비(근무지 내·외) 계산"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nannanii.github.io/gongmuwon-calc/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년 9급 1호봉 월급과 실수령액은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 9급 1호봉의 월봉급액은 2,133,000원입니다. 여기에 9급 직급보조비 175,000원, 정액급식비 160,000원, 근무연수 5년 미만이면 정근수당 가산금 30,000원이 더해져 세전 월 2,498,000원이 됩니다. 공무원연금 기여금 9%, 건강보험료 3.595%, 장기요양보험료, 소득세와 지방소득세를 빼면 부양가족이 없는 경우 실수령액은 약 216만 원 수준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정근수당은 매달 받는 건가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정근수당은 매년 1월과 7월 보수지급일에 두 번 지급됩니다. 매달 나오는 것은 정근수당이 아니라 근무연수에 따라 월 3만 원에서 13만 원까지 지급되는 '정근수당 가산금'입니다. 정근수당은 근무연수에 따라 월봉급액의 10%에서 50%까지이며, 10년 이상이면 50%입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정액급식비가 공제에서 빠지는 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정액급식비는 소득세법상 월 20만 원까지 비과세 식대로 인정되어 소득세와 지방소득세의 과세 대상에서 빠집니다. 공무원연금 기여금과 건강보험료도 과세 소득을 기준으로 하므로 정액급식비는 공제 계산에서 제외됩니다. 2026년 1월 2일 개정으로 월 14만 원에서 16만 원으로 올랐습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "시간외근무수당 단가는 왜 호봉이 올라가도 그대로인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시간외근무수당은 본인의 봉급이 아니라 같은 계급 10호봉 봉급액(기준호봉)을 기준으로 계산하기 때문입니다. 기준호봉 봉급액의 55%(8급·9급은 60%)를 209로 나눈 뒤 150%를 곱해 시간당 단가를 냅니다. 2026년 단가는 9급 10,949원, 8급 12,113원, 7급 12,368원, 6급 13,692원, 5급 16,053원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연가보상비는 언제, 얼마나 지급되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연가보상비는 1일 단가 = 월봉급액 × 86% ÷ 30으로 계산하여 6월 30일과 12월 31일 두 차례에 나누어 지급합니다. 6월 30일 현재 잔여 연가일수가 10일 이상이면 5일분을 먼저 지급하고, 12월 31일에 연가보상일수 전체 금액에서 이미 지급한 금액을 뺀 나머지를 정산합니다. 연가보상일수는 20일을 넘을 수 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "근무지 내 출장비는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "근무지 내 국내 출장은 출장 여행시간이 4시간 이상이면 2만 원, 4시간 미만이면 1만 원이 정액으로 지급됩니다. 공용차량을 이용하는 경우 등에는 1만 원을 감액하고, 전용차량 배정자에게는 지급하지 않습니다. 같은 시·군·섬 안이거나 여행거리가 12킬로미터 미만인 출장이 근무지 내 출장에 해당합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 계산기 결과와 실제 급여명세서가 다른 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소득세를 국세청 간이세액표가 아닌 단순화한 추정식으로 계산하고, 공무원연금 기여금을 봉급이 아닌 과세 월보수로 근사했기 때문입니다. 실제 기여금은 공무원연금공단이 통지하는 기준소득월액을 기준으로 하며, 성과상여금·연가보상비·복리후생비·노조회비 등 이 계산기에 없는 항목도 있습니다. 정확한 금액은 소속 기관 급여명세서와 국가법령정보센터 원문을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지방공무원도 이 계산기를 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "봉급표(지방공무원보수규정 별표 3)와 정액급식비·직급보조비 등 대부분의 수당 금액은 국가공무원과 같습니다. 다만 정근수당 지급률 구간은 지방공무원 수당 등에 관한 규정 별표 2가 따로 적용되어 1년 미만은 지급되지 않고 구간도 다르므로, 해당 금액은 소속 기관 기준을 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실제 보수지급명세서와 1원까지 맞출 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "봉급·시간외수당·가족수당·정근수당가산금·대우공무원수당·직급보조비·정액급식비·연가보상비·특수직무수당은 법령 기준으로 10원 미만을 절사해 계산하므로 명세서와 1원 단위까지 일치합니다. 소득세는 간이 추정치이므로, 세금적용률(80%·100%·120%)과 기타공제(상조회비·공제회 상환금·출자금), 기준소득월액·건강보험 보수월액, 지난 명세서의 소득세를 '세금·공제 상세'에 넣으면 공제계와 실수령액까지 맞출 수 있습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://nannanii.github.io/gongmuwon-calc/" },
+        { "@type": "ListItem", "position": 2, "name": "2026 공무원 봉급·실수령액 계산기", "item": "https://nannanii.github.io/gongmuwon-calc/#salary" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">공</span>
+      <span class="brand-name">공무원 계산기<small>2026년 기준 · 무료</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#salary" data-goto="salary">봉급 계산</a>
+      <a href="#leave" data-goto="leave">연가보상비</a>
+      <a href="#travel" data-goto="travel">출장여비</a>
+      <a href="about.html">사이트 소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- ── 히어로 ─────────────────────────────────────────── -->
+    <section class="hero">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>2026년 인사혁신처 봉급표 반영</p>
+      <h1>2026년 공무원 봉급·실수령액 계산기</h1>
+      <p class="lead">
+        9급부터 5급까지 2026년 공무원보수규정 봉급표를 그대로 넣었습니다.
+        계급과 호봉만 고르면 이번 달 예상 실수령액이 나오고, 같은 화면에서
+        연가보상비와 국내 출장 여비까지 계산할 수 있습니다.
+      </p>
+      <div class="hero-meta">
+        <span class="chip"><strong>봉급표</strong> 2026.1.2. 개정</span>
+        <span class="chip"><strong>정액급식비</strong> 월 16만 원</span>
+        <span class="chip"><strong>건강보험</strong> 7.19%</span>
+        <span class="chip"><strong>명세서 양식</strong> 12월 샘플</span>
+        <span class="chip"><strong>서버 전송</strong> 없음</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         [광고 슬롯 ①] 상단 가로형 (리더보드·반응형)
+         애드센스 승인 후 두 가지만 하면 됩니다.
+         1) </head> 바로 앞에 승인 스크립트 삽입
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+         2) 아래 ins 태그의 data-ad-client / data-ad-slot 을 본인 값으로 바꾸고
+            주석 기호를 지운 뒤, 안내용 div.ad-slot 은 삭제
+         ============================================================
+         <ins class="adsbygoogle" style="display:block"
+              data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+              data-ad-slot="0000000000"
+              data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+         ============================================================ -->
+    <div class="ad-slot" aria-hidden="true">광고 영역 · 상단</div>
+
+    <!-- ── 탭 + 패널 ──────────────────────────────────────── -->
+    <div id="gm-app">
+
+      <div class="tabbar">
+        <div class="tabs" role="tablist" aria-label="계산기 선택">
+          <button class="tab" role="tab" id="tab-salary" data-tab="salary"
+                  aria-controls="panel-salary" aria-selected="true" tabindex="0">
+            <span class="num" aria-hidden="true">1</span>봉급·실수령액
+          </button>
+          <button class="tab" role="tab" id="tab-leave" data-tab="leave"
+                  aria-controls="panel-leave" aria-selected="false" tabindex="-1">
+            <span class="num" aria-hidden="true">2</span>연가보상비
+          </button>
+          <button class="tab" role="tab" id="tab-travel" data-tab="travel"
+                  aria-controls="panel-travel" aria-selected="false" tabindex="-1">
+            <span class="num" aria-hidden="true">3</span>출장여비
+          </button>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           탭 1 — 2026 공무원 봉급·실수령액 계산기
+           ========================================================= -->
+      <section class="panel" role="tabpanel" id="panel-salary" data-panel="salary"
+               aria-labelledby="tab-salary" tabindex="0">
+        <h2 class="sr-only">2026 공무원 봉급·실수령액 계산기</h2>
+
+        <div class="layout-2">
+          <!-- 입력 -->
+          <div class="card">
+            <div class="card-head">
+              <h3>내 조건 입력</h3>
+              <p>모르는 항목은 그대로 두어도 됩니다. 입력하는 즉시 결과가 바뀝니다.</p>
+            </div>
+
+            <button type="button" class="btn btn--sample" id="f-sample">
+              <span class="btn--sample-ico" aria-hidden="true">📄</span>
+              <span class="btn--sample-text">
+                실제 명세서 샘플 불러오기
+                <small>7급 9호봉 · 2026년 12월 · 세금적용률 80%</small>
+              </span>
+            </button>
+
+            <p class="callout callout--info" id="f-sample-status" hidden>
+              <span class="ico" aria-hidden="true">✓</span>
+              <span id="f-sample-status-text"></span>
+            </p>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="f-grade">계급</label>
+                <select class="select" id="f-grade">
+                  <option value="9" selected>9급</option>
+                  <option value="8">8급</option>
+                  <option value="7">7급</option>
+                  <option value="6">6급</option>
+                  <option value="5">5급</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f-hop">호봉</label>
+                <select class="select" id="f-hop"></select>
+                <span class="hint">2026년 봉급표 실제 금액</span>
+              </div>
+
+              <div class="field field--full">
+                <label class="check" for="f-custom">
+                  <input type="checkbox" id="f-custom">
+                  <span>월봉급액 직접 입력
+                    <small>봉급표에 없는 호봉·특정직·별정직은 급여명세서의 월봉급액을 그대로 넣으세요.</small>
+                  </span>
+                </label>
+              </div>
+
+              <div class="field field--full">
+                <label for="f-custom-salary">직접 입력한 월봉급액</label>
+                <div class="input-suffix">
+                  <input class="input" type="number" id="f-custom-salary"
+                         inputmode="numeric" min="0" step="1" placeholder="예: 2542700" disabled>
+                  <span class="unit">원</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-years">근무연수</label>
+                <div class="input-suffix">
+                  <input class="input" type="number" id="f-years" value="3"
+                         inputmode="numeric" min="0" max="45" step="1">
+                  <span class="unit">년</span>
+                </div>
+                <span class="hint">정근수당·가산금 기준</span>
+              </div>
+
+              <div class="field">
+                <label for="f-dependents">부양가족 수</label>
+                <select class="select" id="f-dependents">
+                  <option value="0" selected>0명</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                </select>
+                <span class="hint">본인 제외, 최대 4명</span>
+              </div>
+
+              <div class="field field--full">
+                <label class="check" for="f-spouse">
+                  <input type="checkbox" id="f-spouse">
+                  <span>부양가족에 배우자가 포함됨
+                    <small>가족수당은 배우자 4만 원, 자녀 첫째 5만·둘째 8만·셋째 이후 12만 원입니다.</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <h4 class="form-sub">수당</h4>
+            <div class="field-grid">
+              <div class="field">
+                <label for="f-overtime">이번 달 초과근무시간</label>
+                <div class="input-suffix">
+                  <input class="input" type="number" id="f-overtime" value="0"
+                         inputmode="numeric" min="0" max="57" step="1">
+                  <span class="unit">시간</span>
+                </div>
+                <span class="hint">월 57시간까지 인정(현업·재난 대응 등은 예외)</span>
+              </div>
+
+              <div class="field">
+                <label for="f-leave-days">급여에 함께 지급되는 연가보상비</label>
+                <div class="input-suffix">
+                  <input class="input" type="number" id="f-leave-days" value="0"
+                         inputmode="numeric" min="0" max="20" step="1">
+                  <span class="unit">일</span>
+                </div>
+                <span class="hint">6월·12월 정산분. 월봉급액 × 86% ÷ 30 × 일수</span>
+              </div>
+
+              <div class="field field--full">
+                <label for="f-special">특수직무·기타수당</label>
+                <div class="input-suffix">
+                  <input class="input" type="number" id="f-special" value="0"
+                         inputmode="numeric" min="0" step="10">
+                  <span class="unit">원</span>
+                </div>
+                <span class="hint">민원업무수당·위험근무수당 등 명세서에 찍힌 금액을 그대로 넣으세요.</span>
+              </div>
+
+              <div class="field field--full">
+                <label class="check" for="f-daewoo">
+                  <input type="checkbox" id="f-daewoo">
+                  <span>대우공무원수당 (월봉급액의 4.1%)
+                    <small>대우공무원으로 발령받은 경우 매월 지급됩니다. 10원 미만은 절사합니다.</small>
+                  </span>
+                </label>
+              </div>
+
+              <div class="field field--full">
+                <label class="check" for="f-jeonggeun">
+                  <input type="checkbox" id="f-jeonggeun">
+                  <span>이번 달에 정근수당 포함 (1월·7월 지급)
+                    <small>정근수당은 월봉급액의 10~50%로, 1월과 7월에 각각 한 번씩 지급됩니다.</small>
+                  </span>
+                </label>
+              </div>
+
+              <div class="field field--full">
+                <label class="check" for="f-holiday">
+                  <input type="checkbox" id="f-holiday">
+                  <span>이번 달에 명절휴가비 포함 (설·추석)
+                    <small>지급기준일 현재 월봉급액의 60%를 설날·추석에 각각 지급합니다.</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <details class="advanced">
+              <summary>세금·공제 상세 (선택)</summary>
+              <div class="advanced-body">
+                <div class="field field--full">
+                  <span class="label">세금적용률 (원천징수)</span>
+                  <div class="seg seg--rate">
+                    <label>
+                      <input type="radio" name="f-taxrate" value="80">
+                      <span>80%</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="f-taxrate" value="100" checked>
+                      <span>100%</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="f-taxrate" value="120">
+                      <span>120%</span>
+                    </label>
+                  </div>
+                  <span class="hint">소득세법 시행령 제194조 — 간이세액의 80%·100%·120% 중 선택합니다.</span>
+                </div>
+
+                <h5 class="form-sub-sub">기타공제 (상조회·공제회 등)</h5>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="f-sangjo">상조회비</label>
+                    <div class="input-suffix">
+                      <input class="input" type="number" id="f-sangjo" value="0"
+                             inputmode="numeric" min="0" step="10">
+                      <span class="unit">원</span>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="f-gongje-hwan">공제회(상환금)</label>
+                    <div class="input-suffix">
+                      <input class="input" type="number" id="f-gongje-hwan" value="0"
+                             inputmode="numeric" min="0" step="10">
+                      <span class="unit">원</span>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="f-gongje-chul">공제회(출자금)</label>
+                    <div class="input-suffix">
+                      <input class="input" type="number" id="f-gongje-chul" value="0"
+                             inputmode="numeric" min="0" step="10">
+                      <span class="unit">원</span>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="f-etc-ded">그 밖의 기타공제</label>
+                    <div class="input-suffix">
+                      <input class="input" type="number" id="f-etc-ded" value="0"
+                             inputmode="numeric" min="0" step="10">
+                      <span class="unit">원</span>
+                    </div>
+                  </div>
+                </div>
+
+                <h5 class="form-sub-sub">명세서 값 그대로 맞추기 (선택)</h5>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="f-pension-base">기준소득월액</label>
+                    <div class="input-suffix">
+                      <input class="input" type="number" id="f-pension-base"
+                             inputmode="numeric" min="0" step="10" placeholder="비우면 추정">
+                      <span class="unit">원</span>
+                    </div>
+                    <span class="hint">일반기여금 = 기준소득월액 × 9%</span>
+                  </div>
+
+                  <div class="field">
+                    <label for="f-health-base">건강보험 보수월액</label>
+                    <div class="input-suffix">
+                      <input class="input" type="number" id="f-health-base"
+                             inputmode="numeric" min="0" step="10" placeholder="비우면 추정">
+                      <span class="unit">원</span>
+                    </div>
+                    <span class="hint">건강보험료 = 보수월액 × 3.595%</span>
+                  </div>
+
+                  <div class="field field--full">
+                    <label for="f-tax-override">소득세 직접 입력</label>
+                    <div class="input-suffix">
+                      <input class="input" type="number" id="f-tax-override"
+                             inputmode="numeric" min="0" step="10" placeholder="비우면 간이 추정">
+                      <span class="unit">원</span>
+                    </div>
+                    <span class="hint">지난 명세서의 소득세를 넣으면 세금까지 1원 단위로 맞출 수 있습니다. 지방소득세는 자동으로 소득세의 10%를 계산합니다.</span>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <p class="callout" id="overtime-warn" hidden>
+              <span class="ico" aria-hidden="true">!</span>
+              <span>초과근무수당이 지급되는 근무명령 시간은 한 달에 <strong>57시간</strong>을 넘을 수 없습니다.
+                입력한 시간은 57시간까지만 반영했습니다.</span>
+            </p>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn--ghost" id="f-reset">초기화</button>
+            </div>
+          </div>
+
+          <!-- 결과 -->
+          <div>
+            <div class="result">
+              <div class="result-label">
+                <span>이번 달 예상 실수령액</span>
+                <span>2026년 기준</span>
+              </div>
+              <div class="result-value"><span id="r-net">0</span><small>원</small></div>
+              <p class="result-sub">
+                보수계 <span id="r-gross">0</span>원에서 공제계 <span id="r-deduction">0</span>원을 뺀 금액입니다.
+              </p>
+              <dl class="result-grid">
+                <div>
+                  <dt>보수계 (세전)</dt>
+                  <dd id="r-gross-2">—</dd>
+                </div>
+                <div>
+                  <dt>과세 대상 월보수</dt>
+                  <dd id="r-taxable">—</dd>
+                </div>
+                <div>
+                  <dt>공제계</dt>
+                  <dd id="r-deduction-2">—</dd>
+                </div>
+                <div>
+                  <dt>월봉급액(본봉)</dt>
+                  <dd id="r-base">—</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="card slip" style="margin-top:16px">
+              <div class="slip-head">
+                <div>
+                  <h3 class="slip-title">보수지급명세서</h3>
+                  <p class="slip-meta"><span id="r-slip-month">2026년 12월</span> · <span id="r-slip-grade">7급 9호봉</span></p>
+                </div>
+                <span class="slip-rate">세금적용률 <strong id="r-slip-taxrate">100%</strong></span>
+              </div>
+
+              <div class="breakdown">
+                <table class="slip-table">
+                  <caption>보수 <span class="slip-cap-note">지급 내역</span></caption>
+                  <tbody>
+                    <tr>
+                      <th>봉급</th>
+                      <td id="r-row-bong">0</td>
+                    </tr>
+                    <tr>
+                      <th>시간외수당 <span class="note" id="r-overtime-note"></span></th>
+                      <td id="r-row-overtime">0</td>
+                    </tr>
+                    <tr>
+                      <th>가족수당(부양자)</th>
+                      <td id="r-row-family">0</td>
+                    </tr>
+                    <tr>
+                      <th>정근수당가산금</th>
+                      <td id="r-row-longevity">0</td>
+                    </tr>
+                    <tr id="row-daewoo" hidden>
+                      <th>대우공무원수당 <span class="note" id="r-daewoo-note"></span></th>
+                      <td id="r-row-daewoo">0</td>
+                    </tr>
+                    <tr>
+                      <th>직급보조비</th>
+                      <td id="r-row-position">0</td>
+                    </tr>
+                    <tr>
+                      <th>정액급식비 <span class="tag tag--taxfree">비과세</span></th>
+                      <td id="r-row-meal">0</td>
+                    </tr>
+                    <tr id="row-leave" hidden>
+                      <th>연가보상비 <span class="note" id="r-leave-note"></span></th>
+                      <td id="r-row-leave">0</td>
+                    </tr>
+                    <tr id="row-special" hidden>
+                      <th>특수직무·기타수당</th>
+                      <td id="r-row-special">0</td>
+                    </tr>
+                    <tr id="row-jeonggeun" hidden>
+                      <th>정근수당 <span class="note" id="r-jeonggeun-note"></span></th>
+                      <td id="r-row-jeonggeun">0</td>
+                    </tr>
+                    <tr id="row-holiday" hidden>
+                      <th>명절휴가비</th>
+                      <td id="r-row-holiday">0</td>
+                    </tr>
+                    <tr class="total">
+                      <th>보수계</th>
+                      <td id="r-row-paytotal">0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="breakdown">
+                <table class="slip-table">
+                  <caption>공제 <span class="slip-cap-note">일반공제 · 기타공제</span></caption>
+                  <tbody>
+                    <tr class="group">
+                      <th colspan="2">&lt; 일반공제계 &gt;</th>
+                    </tr>
+                    <tr class="minus">
+                      <th>소득세 <span class="note" id="r-tax-note"></span></th>
+                      <td id="r-row-tax">0</td>
+                    </tr>
+                    <tr class="minus">
+                      <th>지방소득세 <span class="note">소득세 × 10%</span></th>
+                      <td id="r-row-local">0</td>
+                    </tr>
+                    <tr class="minus">
+                      <th>일반기여금 <span class="note" id="r-pension-note"></span></th>
+                      <td id="r-row-pension">0</td>
+                    </tr>
+                    <tr class="minus">
+                      <th>건강보험료 <span class="note" id="r-health-note"></span></th>
+                      <td id="r-row-health">0</td>
+                    </tr>
+                    <tr class="minus">
+                      <th>장기요양보험료 <span class="note">건강보험료 × 13.14%</span></th>
+                      <td id="r-row-ltc">0</td>
+                    </tr>
+                    <tr class="subtotal">
+                      <th>일반공제계</th>
+                      <td id="r-row-general">0</td>
+                    </tr>
+                  </tbody>
+                  <tbody id="row-other-group">
+                    <tr class="group">
+                      <th colspan="2">&lt; 기타공제계 &gt;</th>
+                    </tr>
+                    <tr class="minus">
+                      <th>상조회비</th>
+                      <td id="r-row-sangjo">0</td>
+                    </tr>
+                    <tr class="minus">
+                      <th>공제회(상환금)</th>
+                      <td id="r-row-gongje-hwan">0</td>
+                    </tr>
+                    <tr class="minus">
+                      <th>공제회(출자금)</th>
+                      <td id="r-row-gongje-chul">0</td>
+                    </tr>
+                    <tr class="minus">
+                      <th>그 밖의 기타공제</th>
+                      <td id="r-row-etc-ded">0</td>
+                    </tr>
+                    <tr class="subtotal">
+                      <th>기타공제계</th>
+                      <td id="r-row-other">0</td>
+                    </tr>
+                  </tbody>
+                  <tbody>
+                    <tr class="total">
+                      <th>공제계</th>
+                      <td id="r-row-dedtotal">0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="slip-net">
+                <span>실수령액</span>
+                <strong><span id="r-row-net">0</span><small>원</small></strong>
+              </div>
+
+              <div class="breakdown">
+                <table>
+                  <caption>연간 추정 (정근수당·명절휴가비 포함)</caption>
+                  <tbody>
+                    <tr>
+                      <th>연간 정근수당 (2회)</th>
+                      <td id="r-annual-jeonggeun">0</td>
+                    </tr>
+                    <tr>
+                      <th>연간 명절휴가비 (2회)</th>
+                      <td id="r-annual-holiday">0</td>
+                    </tr>
+                    <tr>
+                      <th>세전 연봉 추정</th>
+                      <td id="r-annual-gross">0</td>
+                    </tr>
+                    <tr>
+                      <th>연간 소득세 + 지방소득세</th>
+                      <td id="r-annual-tax">0</td>
+                    </tr>
+                    <tr class="total">
+                      <th>연간 실수령 추정</th>
+                      <td id="r-annual-net">0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="callout" style="margin-bottom:0">
+                <span class="ico" aria-hidden="true">※</span>
+                <span>세전 월 총액과 수당은 법령 기준으로 계산해 <strong>1원 단위까지 맞습니다</strong>.
+                  소득세는 국세청 간이세액표를 단순화한 <strong>추정치</strong>이므로, 지난 명세서의 소득세를
+                  '세금·공제 상세'에 넣으면 공제계와 실수령액까지 정확히 맞출 수 있습니다.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             [광고 슬롯 ②] 본문 중간 (계산기 아래 · 안내 글 위)
+             위 ①번 설명과 같은 방식으로 ins 태그를 넣으면 됩니다.
+             ============================================================ -->
+        <div class="ad-slot ad-slot--inline" aria-hidden="true">광고 영역 · 본문 중간</div>
+
+        <!-- ── 본문 콘텐츠 ─────────────────────────────────── -->
+        <article class="article">
+          <h2>2026년 공무원 봉급·실수령액, 어떻게 계산되나요</h2>
+
+          <p>
+            공무원이 통장으로 받는 금액은 봉급표의 금액과 다릅니다. 봉급표는 <strong>본봉</strong>만 정하고,
+            실제 지급액은 여기에 각종 수당이 더해지고 연금 기여금·건강보험료·세금이 빠진 금액이기 때문입니다.
+            계산 순서는 ① 본봉 확인 → ② 수당 합산 → ③ 공제 차감의 세 단계입니다.
+          </p>
+
+          <h3>1단계 — 2026년 봉급표에서 본봉 찾기</h3>
+          <p>
+            2026년 봉급표는 「공무원보수규정」 별표 3(2026년 1월 2일 개정)에 실려 있습니다.
+            2026년에는 전체 공무원 보수가 전년 대비 3.5% 인상되었고, 7~9급 초임(1호봉)은
+            공통 인상분 3.5%에 3.1%를 더해 <strong>6.6% 인상</strong>되었습니다.
+            아래는 계산기에 내장된 2026년 봉급표의 1~10호봉입니다.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>2026년 일반직 공무원 봉급표 (1~10호봉, 월지급액, 단위: 원)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">호봉</th>
+                  <th scope="col">9급</th>
+                  <th scope="col">8급</th>
+                  <th scope="col">7급</th>
+                  <th scope="col">6급</th>
+                  <th scope="col">5급</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1호봉</th><td>2,133,000</td><td>2,162,100</td><td>2,317,100</td><td>2,389,500</td><td>2,896,400</td></tr>
+                <tr><th scope="row">2호봉</th><td>2,147,600</td><td>2,195,700</td><td>2,367,900</td><td>2,500,700</td><td>3,013,400</td></tr>
+                <tr><th scope="row">3호봉</th><td>2,168,000</td><td>2,233,800</td><td>2,423,800</td><td>2,615,200</td><td>3,135,000</td></tr>
+                <tr><th scope="row">4호봉</th><td>2,194,000</td><td>2,276,600</td><td>2,485,200</td><td>2,732,400</td><td>3,261,300</td></tr>
+                <tr><th scope="row">5호봉</th><td>2,226,100</td><td>2,331,700</td><td>2,567,100</td><td>2,853,100</td><td>3,390,900</td></tr>
+                <tr><th scope="row">6호봉</th><td>2,264,600</td><td>2,412,900</td><td>2,682,600</td><td>2,977,100</td><td>3,523,000</td></tr>
+                <tr><th scope="row">7호봉</th><td>2,309,900</td><td>2,519,600</td><td>2,798,700</td><td>3,101,500</td><td>3,657,300</td></tr>
+                <tr><th scope="row">8호봉</th><td>2,367,500</td><td>2,622,400</td><td>2,915,800</td><td>3,226,200</td><td>3,793,200</td></tr>
+                <tr><th scope="row">9호봉</th><td>2,456,700</td><td>2,720,300</td><td>3,027,100</td><td>3,351,300</td><td>3,929,600</td></tr>
+                <tr><th scope="row">10호봉</th><td>2,542,700</td><td>2,813,000</td><td>3,133,300</td><td>3,468,700</td><td>4,066,800</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="small text-muted">
+            자료: 인사혁신처 「2026년 공무원 봉급표」 및 국가법령정보센터 「공무원보수규정」 별표 3(개정 2026. 1. 2.).
+            계산기에는 11호봉 이상 최고호봉까지 모두 들어 있습니다.
+          </p>
+
+          <h3>2단계 — 여기에 붙는 수당</h3>
+          <p>
+            봉급표만 보면 9급 1호봉은 213만 원이지만, 실제 세전 월급은 정액급식비·직급보조비·정근수당 가산금 등이
+            더해져 240만~250만 원대가 됩니다. 2026년 기준 수당은 다음과 같습니다.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>2026년 주요 수당 (국가공무원 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">수당</th>
+                  <th scope="col">2026년 기준</th>
+                  <th scope="col">지급 시기</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">정액급식비</th><td>월 160,000원 (비과세)</td><td>매월</td></tr>
+                <tr><th scope="row">직급보조비</th><td>9·8급 175,000원 / 7급 180,000원 / 6급 185,000원 / 5급 250,000원</td><td>매월</td></tr>
+                <tr><th scope="row">정근수당 가산금</th><td>5년 미만 30,000원, 5~10년 50,000원, 10~15년 60,000원, 15~20년 80,000원, 20~25년 110,000원, 25년 이상 130,000원</td><td>매월</td></tr>
+                <tr><th scope="row">정근수당</th><td>월봉급액의 10~50% (근무연수별)</td><td>1월·7월 각 1회</td></tr>
+                <tr><th scope="row">명절휴가비</th><td>월봉급액의 60%</td><td>설날·추석 각 1회</td></tr>
+                <tr><th scope="row">가족수당</th><td>배우자 40,000원 / 자녀 첫째 50,000원·둘째 80,000원·셋째 이후 120,000원 (부양가족 4명 이내)</td><td>매월</td></tr>
+                <tr><th scope="row">시간외근무수당</th><td>시간당 단가 × 인정시간 (월 57시간 상한)</td><td>매월</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula">
+            정근수당 = 월봉급액 × 지급률<br>
+            2년 미만 10% · 2~5년 20% · 5~6년 25% · 6~7년 30% · 7~8년 35% · 8~9년 40% · 9~10년 45% · 10년 이상 50%
+          </div>
+
+          <div class="formula">
+            시간외근무수당 1시간 = 기준호봉 봉급액 × 55%(8·9급은 60%) ÷ 209 × 150%
+          </div>
+
+          <p>
+            시간외근무수당의 기준호봉은 본인 호봉이 아니라 <strong>같은 계급의 10호봉</strong>입니다(「공무원수당 등에 관한 규정」 별표 12).
+            그래서 9급 1호봉과 9급 20호봉의 시간당 단가가 같습니다. 2026년 단가는 9급 10,949원, 8급 12,113원,
+            7급 12,368원, 6급 13,692원, 5급 16,053원입니다. 2026년에는 8급의 감액조정률이 55%에서 60%로 올라
+            단가가 전년보다 크게 올랐습니다.
+          </p>
+
+          <h3>3단계 — 공제</h3>
+          <p>
+            공무원은 국민연금·고용보험 대신 공무원연금에 가입합니다. 공제 항목과 2026년 기준은 다음과 같습니다.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>2026년 공제 항목과 계산 기준</caption>
+              <thead>
+                <tr>
+                  <th scope="col">공제 항목</th>
+                  <th scope="col">계산 기준</th>
+                  <th scope="col">근거</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">공무원연금 기여금</th><td>과세 월보수 × 9%</td><td>공무원연금법</td></tr>
+                <tr><th scope="row">건강보험료</th><td>보수월액 × 3.595% (2026년 7.19%의 본인 부담 1/2)</td><td>국민건강보험법</td></tr>
+                <tr><th scope="row">장기요양보험료</th><td>건강보험료 × 13.14% (보험료율 0.9448%)</td><td>노인장기요양보험법</td></tr>
+                <tr><th scope="row">소득세</th><td>과세 급여 × 간이세액 추정</td><td>소득세법</td></tr>
+                <tr><th scope="row">지방소득세</th><td>소득세 × 10%</td><td>지방세법</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            정액급식비는 소득세법상 비과세 식대(월 20만 원 이하)라서 소득세는 물론 연금 기여금·건강보험료의
+            기준이 되는 과세 소득에서도 빠집니다. 이 계산기도 같은 방식으로 처리합니다.
+          </p>
+
+          <h3>4단계 — 실제 보수지급명세서와 맞춰 보기</h3>
+          <p>
+            명세서에 찍히는 금액에는 봉급표에 없는 수당과 공제가 더 있습니다. 2026년 12월
+            보수지급명세서(행정주사보 09호봉 = 7급 9호봉, 세금적용률 80%)를 예로 들면
+            지급 항목이 9개, 공제 항목이 8개입니다.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>실제 보수지급명세서 예시 (2026년 12월 · 7급 9호봉 · 세금적용률 80%, 단위: 원)</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">항목</th><th scope="col">금액</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" rowspan="10">보수</th><td>봉급</td><td>3,027,100</td></tr>
+                <tr><td>시간외수당 (12,368원 × 16시간)</td><td>197,880</td></tr>
+                <tr><td>가족수당(부양자)</td><td>40,000</td></tr>
+                <tr><td>정근수당가산금 (근무연수 10~15년)</td><td>60,000</td></tr>
+                <tr><td>대우공무원수당 (월봉급액의 4.1%)</td><td>124,110</td></tr>
+                <tr><td>직급보조비</td><td>180,000</td></tr>
+                <tr><td>정액급식비</td><td>160,000</td></tr>
+                <tr><td>연가보상비 (4일분)</td><td>347,100</td></tr>
+                <tr><td>특수직무(민원업무)수당</td><td>30,000</td></tr>
+                <tr class="total"><th scope="row">보수계</th><td>4,166,190</td></tr>
+                <tr><th scope="row" rowspan="6">일반공제</th><td>소득세</td><td>181,570</td></tr>
+                <tr><td>지방소득세</td><td>18,150</td></tr>
+                <tr><td>일반기여금</td><td>400,150</td></tr>
+                <tr><td>건강보험료</td><td>144,020</td></tr>
+                <tr><td>장기요양보험료</td><td>18,920</td></tr>
+                <tr class="total"><th scope="row">일반공제계</th><td>762,810</td></tr>
+                <tr><th scope="row" rowspan="4">기타공제</th><td>상조회비</td><td>8,000</td></tr>
+                <tr><td>공제회(상환금)</td><td>16,230</td></tr>
+                <tr><td>공제회(출자금)</td><td>50,000</td></tr>
+                <tr class="total"><th scope="row">기타공제계</th><td>74,230</td></tr>
+                <tr class="total"><th scope="row" colspan="2">공제계</th><td>837,040</td></tr>
+                <tr class="total"><th scope="row" colspan="2">실수령액 (보수계 − 공제계)</th><td>3,329,150</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula">
+            시간외수당 = 12,368원 × 16시간 = 197,888원 → 10원 미만 절사 <strong>197,880원</strong><br>
+            대우공무원수당 = 3,027,100원 × 4.1% = 124,111.1원 → <strong>124,110원</strong><br>
+            연가보상비 = 3,027,100원 × 86% ÷ 30 × 4일 = 347,107원 → <strong>347,100원</strong>
+          </div>
+
+          <p>
+            명세서의 <strong>세금적용률 80%</strong>는 원천징수하는 소득세를 간이세액의 80%로 줄여
+            떼었다는 뜻입니다(소득세법 시행령 제194조). 100%는 간이세액 그대로, 120%는 많이 떼고
+            연말정산에서 돌려받는 방식입니다. 이 계산기의 '세금·공제 상세'에서 80%·100%·120%를
+            바꿔 볼 수 있습니다.
+          </p>
+          <p>
+            기타공제(상조회비·공제회 상환금·출자금)는 기관·노조·공제회마다 금액이 달라 법령으로
+            정해져 있지 않습니다. 그래서 계산기에서는 직접 입력하도록 두었습니다. 실제 명세서의
+            값을 넣으면 공제계와 실수령액까지 1원 단위로 맞출 수 있습니다.
+          </p>
+
+          <h3>2026년에 달라진 점</h3>
+          <ul>
+            <li><strong>보수 3.5% 인상</strong> — 7~9급 초임(1호봉)은 6.6% 추가 인상.</li>
+            <li><strong>정액급식비 14만 원 → 16만 원</strong> — 2026년 1월 2일 개정, 연 192만 원.</li>
+            <li><strong>8급 시간외근무수당 단가 인상</strong> — 감액조정률 55% → 60%.</li>
+            <li><strong>시간외근무 1일 4시간 상한 폐지</strong> — 2026년 9월 22일 개정으로 월 57시간 상한만 남았습니다.</li>
+            <li><strong>민원업무수당·위험근무수당 등 현장 수당 인상</strong> — 이 계산기에는 반영되지 않은 항목입니다.</li>
+          </ul>
+
+          <h3>자주 묻는 질문</h3>
+          <div class="faq">
+            <details open>
+              <summary>2026년 9급 1호봉 실수령액은 얼마인가요?</summary>
+              <div class="answer">
+                <p>
+                  2026년 9급 1호봉의 월봉급액은 2,133,000원입니다. 여기에 9급 직급보조비 175,000원과
+                  정액급식비 160,000원, 근무연수 5년 미만이면 정근수당 가산금 30,000원이 더해져
+                  세전 월 2,498,000원이 됩니다.
+                </p>
+                <p>
+                  여기서 공무원연금 기여금(약 21만 원), 건강보험료(약 8.4만 원), 장기요양보험료, 소득세와
+                  지방소득세를 빼면 부양가족이 없을 때 <strong>실수령액은 약 216만 원</strong> 수준입니다.
+                  부양가족이 1명 늘면 소득세가 줄어 실수령액은 2~4만 원가량 늘어납니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>정근수당은 매달 받는 건가요?</summary>
+              <div class="answer">
+                <p>
+                  아닙니다. 정근수당은 <strong>1월과 7월 보수지급일</strong>에 두 번 지급됩니다.
+                  매달 나오는 것은 정근수당이 아니라 근무연수에 따라 월 3만~13만 원이 지급되는
+                  <strong>정근수당 가산금</strong>입니다. 두 항목의 이름이 비슷해 헷갈리기 쉽습니다.
+                </p>
+                <p>
+                  정근수당은 지급기준일(1월 1일·7월 1일) 현재의 월봉급액에 근무연수별 지급률을 곱합니다.
+                  지급대상기간 중 징계처분을 받았다면 지급되지 않습니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>정액급식비가 공제 계산에서 빠지는 이유는 무엇인가요?</summary>
+              <div class="answer">
+                <p>
+                  정액급식비는 소득세법상 <strong>월 20만 원까지 비과세 식대</strong>로 인정됩니다.
+                  소득세 과세 대상이 아니므로 소득세·지방소득세는 물론, 과세 소득을 기준으로 하는
+                  공무원연금 기여금과 건강보험료의 기준에서도 빠집니다.
+                </p>
+                <p>
+                  다만 비과세라도 통장에 들어오는 돈이므로 계산기의 '세전 합계'에는 포함되어 있습니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>부양가족 수를 늘리면 실수령액이 얼마나 달라지나요?</summary>
+              <div class="answer">
+                <p>
+                  부양가족은 두 곳에 영향을 줍니다. 하나는 <strong>가족수당</strong>(배우자 4만 원,
+                  자녀 첫째 5만 원·둘째 8만 원·셋째 이후 12만 원)이고, 다른 하나는
+                  <strong>소득세 인적공제</strong>(1인당 연 150만 원)입니다.
+                </p>
+                <p>
+                  가족수당은 그대로 더해지고, 인적공제는 과세표준을 낮춰 소득세를 줄입니다.
+                  계산기에서 부양가족 수를 0명에서 1명으로 바꾸면 두 효과가 함께 반영됩니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>초과근무수당 단가는 호봉이 올라가면 오르나요?</summary>
+              <div class="answer">
+                <p>
+                  오르지 않습니다. 시간외근무수당은 본인 봉급이 아니라 <strong>같은 계급 10호봉 봉급액</strong>을
+                  기준으로 계산하기 때문입니다. 계급이 바뀌면 단가도 바뀝니다.
+                </p>
+                <p>
+                  인정 시간은 월 57시간이 상한입니다. 2026년 9월 22일 개정으로 1일 4시간 상한은 폐지되었지만
+                  월 상한은 그대로 남아 있습니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>계산 결과와 실제 급여명세서가 다른 이유는 무엇인가요?</summary>
+              <div class="answer">
+                <p>
+                  소득세를 국세청 간이세액표 대신 단순화한 추정식으로 계산하기 때문입니다. 봉급과 수당,
+                  대우공무원수당·연가보상비·특수직무수당까지는 법령 기준으로 1원 단위까지 맞지만,
+                  소득세는 부양가족 인정 범위·성과상여금·연말정산 결과에 따라 달라집니다.
+                </p>
+                <p>
+                  이 밖에 성과상여금, 복리후생비, 노조회비·공제회비, 각종 수당의 지급 요건 등
+                  이 계산기에 담지 못한 항목이 있습니다. 정본은 소속 기관이 교부하는 급여명세서입니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>실제 명세서와 1원까지 맞추려면 어떻게 하나요?</summary>
+              <div class="answer">
+                <p>
+                  '세금·공제 상세'를 열어 ① 세금적용률(80%·100%·120%), ② 기타공제(상조회비·공제회
+                  상환금·출자금), ③ 기준소득월액과 건강보험 보수월액, ④ 지난 명세서의 소득세를
+                  그대로 넣으면 됩니다. 네 가지를 넣으면 보수계부터 실수령액까지 명세서와 같아집니다.
+                </p>
+                <p>
+                  계산기 위쪽의 <strong>실제 명세서 샘플 불러오기</strong> 버튼을 누르면 2026년 12월
+                  명세서(7급 9호봉·세금적용률 80%)의 값이 한 번에 들어가고, 보수계 4,166,190원 ·
+                  공제계 837,040원 · 실수령액 3,329,150원으로 표시됩니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>지방공무원도 이 계산기를 쓸 수 있나요?</summary>
+              <div class="answer">
+                <p>
+                  봉급표(지방공무원보수규정 별표 3)와 정액급식비·직급보조비·명절휴가비 등 대부분의 수당 금액은
+                  국가공무원과 같아 참고할 수 있습니다.
+                </p>
+                <p>
+                  다만 <strong>정근수당 지급률 구간</strong>은 「지방공무원 수당 등에 관한 규정」 별표 2가 따로 적용되어
+                  1년 미만은 지급되지 않고 구간도 다릅니다. 정확한 금액은 소속 기관 기준을 확인해야 합니다.
+                </p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+
+      <!-- =========================================================
+           탭 2 — 연가보상비 계산기
+           ========================================================= -->
+      <section class="panel" role="tabpanel" id="panel-leave" data-panel="leave"
+               aria-labelledby="tab-leave" tabindex="0" hidden>
+        <h2 class="sr-only">연가보상비 계산기</h2>
+
+        <div class="layout-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>연가 정보 입력</h3>
+              <p>6월 30일과 12월 31일 두 차례에 나누어 지급되는 금액을 각각 계산합니다.</p>
+            </div>
+
+            <div class="field-grid">
+              <div class="field field--full">
+                <label for="l-salary">월봉급액</label>
+                <div class="input-suffix">
+                  <input class="input" type="number" id="l-salary" value="2542700"
+                         inputmode="numeric" min="0" step="1">
+                  <span class="unit">원</span>
+                </div>
+                <span class="hint">
+                  연가보상비는 6월 30일·12월 31일 현재의 월봉급액을 기준으로 합니다.
+                  <button type="button" class="btn btn--ghost" id="l-sync"
+                          style="padding:4px 10px;min-height:0;font-size:.78rem;margin-top:6px">탭1 봉급 불러오기</button>
+                </span>
+              </div>
+
+              <div class="field">
+                <label for="l-granted">부여 연가일수</label>
+                <div class="input-suffix">
+                  <input class="input" type="number" id="l-granted" value="21"
+                         inputmode="numeric" min="0" max="40" step="1">
+                  <span class="unit">일</span>
+                </div>
+                <span class="hint">법정 연가 + 가산일수</span>
+              </div>
+
+              <div class="field">
+                <label for="l-deduct">차감일수</label>
+                <div class="input-suffix">
+                  <input class="input" type="number" id="l-deduct" value="0"
+                         inputmode="numeric" min="0" max="40" step="1">
+                  <span class="unit">일</span>
+                </div>
+                <span class="hint">기관 지침상 보상 제외분</span>
+              </div>
+
+              <div class="field">
+                <label for="l-used-june">6월 30일까지 사용</label>
+                <div class="input-suffix">
+                  <input class="input" type="number" id="l-used-june" value="8"
+                         inputmode="numeric" min="0" max="40" step="1">
+                  <span class="unit">일</span>
+                </div>
+                <span class="hint">6월분 지급 판단 기준</span>
+              </div>
+
+              <div class="field">
+                <label for="l-used-end">12월 31일까지 사용</label>
+                <div class="input-suffix">
+                  <input class="input" type="number" id="l-used-end" value="14"
+                         inputmode="numeric" min="0" max="40" step="1">
+                  <span class="unit">일</span>
+                </div>
+                <span class="hint">연말 정산 기준</span>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn--ghost" id="l-reset">초기화</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="result">
+              <div class="result-label">
+                <span>올해 연가보상비 합계</span>
+                <span id="l-total-days">0일</span>
+              </div>
+              <div class="result-value"><span id="l-total">0</span><small>원</small></div>
+              <p class="result-sub">
+                1일 단가 <span id="l-daily">0</span>원 × 보상일수 (최대 20일)
+              </p>
+              <dl class="result-grid">
+                <div>
+                  <dt>6월 30일 잔여</dt>
+                  <dd id="l-remain-june">—</dd>
+                </div>
+                <div>
+                  <dt>12월 31일 잔여</dt>
+                  <dd id="l-remain-end">—</dd>
+                </div>
+                <div>
+                  <dt>6월분 지급액</dt>
+                  <dd id="l-june-amount">—</dd>
+                </div>
+                <div>
+                  <dt>연말 정산액</dt>
+                  <dd id="l-yearend-amount">—</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <div class="card-head">
+                <h3>지급 시기별 내역</h3>
+                <p><span class="tag" id="l-june-badge">6월분 지급 대상</span></p>
+              </div>
+              <div class="breakdown">
+                <table>
+                  <caption>연가보상비 산출 내역</caption>
+                  <tbody>
+                    <tr>
+                      <th>1일 단가 <span class="note">월봉급액 × 86% ÷ 30</span></th>
+                      <td id="l-row-daily">0</td>
+                    </tr>
+                    <tr>
+                      <th>6월 30일분 <span class="note" id="l-june-days"></span></th>
+                      <td id="l-row-june">0</td>
+                    </tr>
+                    <tr>
+                      <th>12월 31일 정산분 <span class="note" id="l-yearend-days"></span></th>
+                      <td id="l-row-yearend">0</td>
+                    </tr>
+                    <tr class="total">
+                      <th>연간 합계</th>
+                      <td id="l-row-total">0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="callout" id="l-cap-note" hidden style="margin-bottom:0">
+                <span class="ico" aria-hidden="true">!</span>
+                <span>잔여 연가일수가 20일을 넘어 <strong>20일까지만</strong> 보상 대상으로 계산했습니다.</span>
+              </p>
+
+              <p class="callout" style="margin-bottom:0">
+                <span class="ico" aria-hidden="true">※</span>
+                <span>연가보상비는 예산의 범위에서 지급됩니다. 실제 지급 여부와 시기는 소속 기관의
+                  연가보상 계획에 따라 달라질 수 있습니다.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- [광고 슬롯 ③] 본문 중간 — 탭2 -->
+        <div class="ad-slot ad-slot--inline" aria-hidden="true">광고 영역 · 본문 중간</div>
+
+        <article class="article">
+          <h2>연가보상비 계산 방법과 지급 시기</h2>
+
+          <p>
+            연가보상비는 사용하지 못한 연가에 대해 돈으로 보상하는 제도입니다.
+            「공무원수당 등에 관한 규정」 제18조의5에 계산식이 그대로 규정되어 있어
+            월봉급액만 알면 직접 계산할 수 있습니다.
+          </p>
+
+          <h3>계산 공식</h3>
+          <div class="formula">
+            1일 단가 = 월봉급액 × 86% ÷ 30<br>
+            6월 30일분 = 1일 단가 × 5일 (잔여 연가 10일 이상인 경우)<br>
+            12월 31일분 = (1일 단가 × 연가보상일수) − 6월 30일분 지급액
+          </div>
+
+          <p>
+            예를 들어 9급 10호봉(월봉급액 2,542,700원)이면 1일 단가가
+            <strong>2,542,700 × 0.86 ÷ 30 = 72,891원</strong>입니다.
+            연가보상일수가 7일이면 연간 연가보상비는 510,237원이 됩니다.
+          </p>
+
+          <h3>6월 30일과 12월 31일, 두 번에 나누어 지급됩니다</h3>
+          <p>
+            연가보상비는 한 번에 전액이 나오지 않습니다. 6월 30일 현재 연가 잔여일수가
+            <strong>10일 이상</strong>이면 5일분을 먼저 지급하고, 12월 31일에 남은 일수만큼을 정산합니다.
+            이때 6월에 이미 받은 금액은 빼고 지급합니다.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>연가보상비 지급 구조</caption>
+              <thead>
+                <tr>
+                  <th scope="col">지급 시기</th>
+                  <th scope="col">지급 조건</th>
+                  <th scope="col">지급액</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">6월 30일</th>
+                  <td>6월 30일 현재 연가 잔여일수 10일 이상</td>
+                  <td>1일 단가 × 5일</td>
+                </tr>
+                <tr>
+                  <th scope="row">12월 31일</th>
+                  <td>연가보상일수에서 6월 지급분을 제외</td>
+                  <td>(1일 단가 × 연가보상일수) − 6월 지급액</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>연가보상일수는 20일이 상한입니다</h3>
+          <p>
+            연가를 거의 쓰지 않아 잔여일수가 30일이 남아 있어도 보상되는 일수는 <strong>최대 20일</strong>입니다.
+            계산기에서 잔여일수가 20일을 넘으면 자동으로 20일까지만 반영하고 안내 문구를 표시합니다.
+          </p>
+
+          <h3>보상 대상이 아닌 경우</h3>
+          <ul>
+            <li>교육공무원(방학이 없는 기관 근무자는 제외)</li>
+            <li>해당 연도 중 중징계로 파면·해임된 사람</li>
+            <li>직권면직·당연퇴직된 사람 등 규정 제18조의5 제1항 각 호에 해당하는 사람</li>
+            <li>정액급식비를 지급받지 않는 사람(제18조 단서 해당자)</li>
+          </ul>
+          <p>
+            연도 중 퇴직하는 경우에는 계산 방식이 달라집니다. 6월 30일 이전에 퇴직하면
+            퇴직일 전일의 월봉급액을 기준으로 연가보상일수(10일 이내)만큼 지급합니다.
+          </p>
+
+          <h3>자주 묻는 질문</h3>
+          <div class="faq">
+            <details open>
+              <summary>연가보상비는 언제 지급되나요?</summary>
+              <div class="answer">
+                <p>
+                  6월 30일 기준분은 6월 보수지급일 무렵, 12월 31일 기준분은 12월 보수지급일 무렵에
+                  지급됩니다. 정확한 지급일은 기관의 보수지급일과 예산 집행 일정에 따라 정해집니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>연가를 하나도 쓰지 않으면 20일분을 다 받나요?</summary>
+              <div class="answer">
+                <p>
+                  연가보상일수 상한이 20일이므로, 잔여일수가 그보다 많아도 20일분까지만 보상됩니다.
+                  다만 연가보상비는 예산의 범위에서 지급되므로 기관의 예산 상황에 따라 지급 일수가
+                  조정될 수 있습니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>계산식에서 86%는 무엇인가요?</summary>
+              <div class="answer">
+                <p>
+                  연가보상비는 봉급을 일할 계산한 금액이 아니라, 규정에 정해진 <strong>86%</strong>를 곱해 산정합니다.
+                  여기에 30일을 나누어 1일 단가를 구합니다. 즉 1일 단가 = 월봉급액 × 0.86 ÷ 30입니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>6월에 5일분을 못 받았는데 12월에 더 받을 수 있나요?</summary>
+              <div class="answer">
+                <p>
+                  6월 30일 현재 잔여 연가일수가 10일 미만이었다면 6월분은 지급되지 않습니다.
+                  이 경우 12월 31일에 연가보상일수 전체 금액에서 이미 지급한 금액(0원)을 뺀 나머지를
+                  한꺼번에 정산합니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>시간선택제·육아휴직 중에도 연가보상비가 나오나요?</summary>
+              <div class="answer">
+                <p>
+                  봉급이 감액 지급되는 경우에도 연가보상비는 <strong>감액되기 전의 월봉급액</strong>을 기준으로
+                  계산합니다(규정 제18조의5 제2항). 다만 실제 지급 여부는 재직 기간과 연가 부여일수에 따라
+                  달라지므로 소속 기관에 확인하는 것이 정확합니다.
+                </p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+
+      <!-- =========================================================
+           탭 3 — 국내출장 여비 계산기
+           ========================================================= -->
+      <section class="panel" role="tabpanel" id="panel-travel" data-panel="travel"
+               aria-labelledby="tab-travel" tabindex="0" hidden>
+        <h2 class="sr-only">국내 출장 여비 계산기</h2>
+
+        <div class="layout-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>출장 조건 입력</h3>
+              <p>근무지 안에서의 출장(관내)과 다른 지역으로의 출장(관외)은 계산 방식이 다릅니다.</p>
+            </div>
+
+            <form id="travel-form" onsubmit="return false">
+              <div class="field field--full">
+                <span class="label">출장 구분</span>
+                <div class="seg">
+                  <label>
+                    <input type="radio" name="t-mode" value="local" checked>
+                    <span>근무지 내(관내)</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="t-mode" value="out">
+                    <span>근무지 외(관외)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="t-local-fields">
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="t-hours">출장 여행시간</label>
+                    <div class="input-suffix">
+                      <input class="input" type="number" id="t-hours" value="4"
+                             inputmode="numeric" min="0" max="24" step="0.5">
+                      <span class="unit">시간</span>
+                    </div>
+                    <span class="hint">4시간이 기준</span>
+                  </div>
+
+                  <div class="field field--full">
+                    <span class="label">이동 수단</span>
+                    <div class="seg" style="flex-direction:column">
+                      <label>
+                        <input type="radio" name="t-vehicle" value="none" checked>
+                        <span>일반(자비·대중교통)</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="t-vehicle" value="official">
+                        <span>공용차량 이용 (1만 원 감액)</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="t-vehicle" value="dedicated">
+                        <span>전용차량 배정자 (미지급)</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="t-out-fields" hidden>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="t-days">여행일수</label>
+                    <div class="input-suffix">
+                      <input class="input" type="number" id="t-days" value="2"
+                             inputmode="numeric" min="0" max="60" step="1">
+                      <span class="unit">일</span>
+                    </div>
+                    <span class="hint">일비·식비 계산 기준</span>
+                  </div>
+
+                  <div class="field">
+                    <label for="t-nights">숙박일수</label>
+                    <div class="input-suffix">
+                      <input class="input" type="number" id="t-nights" value="1"
+                             inputmode="numeric" min="0" max="60" step="1">
+                      <span class="unit">박</span>
+                    </div>
+                    <span class="hint">숙박비 상한 적용</span>
+                  </div>
+
+                  <div class="field field--full">
+                    <label for="t-region">숙박 지역</label>
+                    <select class="select" id="t-region">
+                      <option value="seoul">서울특별시 (상한 100,000원)</option>
+                      <option value="metro" selected>광역시·세종 (상한 80,000원)</option>
+                      <option value="other">그 밖의 지역 (상한 70,000원)</option>
+                    </select>
+                  </div>
+
+                  <div class="field field--full">
+                    <label class="check" for="t-official">
+                      <input type="checkbox" id="t-official">
+                      <span>공용차량으로 이동
+                        <small>공무용 차량을 이용하는 경우 일비는 1/2만 지급됩니다.</small>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <div id="t-result-local">
+              <div class="result">
+                <div class="result-label">
+                  <span>근무지 내 출장 여비</span>
+                  <span id="t-local-hours">4시간</span>
+                </div>
+                <div class="result-value"><span id="t-local-total">0</span><small>원</small></div>
+                <p class="result-sub">정액 지급 (4시간 이상 2만 원 / 4시간 미만 1만 원)</p>
+                <dl class="result-grid">
+                  <div>
+                    <dt>기준 금액</dt>
+                    <dd id="t-local-base">—</dd>
+                  </div>
+                  <div>
+                    <dt>감액</dt>
+                    <dd id="t-local-cut">—</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div id="t-result-out" hidden>
+              <div class="result">
+                <div class="result-label">
+                  <span>근무지 외 출장 여비</span>
+                  <span id="t-out-days">2일 / 1박</span>
+                </div>
+                <div class="result-value"><span id="t-out-total">0</span><small>원</small></div>
+                <p class="result-sub">
+                  <span id="t-out-region">광역시·세종</span> 숙박 상한 <span id="t-out-lodging-cap">0</span>원 기준 ·
+                  운임은 별도
+                </p>
+                <dl class="result-grid">
+                  <div>
+                    <dt>일비</dt>
+                    <dd id="t-out-allowance">—</dd>
+                  </div>
+                  <div>
+                    <dt>식비</dt>
+                    <dd id="t-out-meal">—</dd>
+                  </div>
+                  <div>
+                    <dt>숙박비(상한)</dt>
+                    <dd id="t-out-lodging">—</dd>
+                  </div>
+                  <div>
+                    <dt>합계</dt>
+                    <dd id="t-out-total-2">—</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <div class="card-head">
+                <h3>산출 내역</h3>
+                <p>2026년 공무원 여비 규정 별표 2(제2호) 기준입니다.</p>
+              </div>
+              <div class="breakdown">
+                <table>
+                  <caption>여비 구성</caption>
+                  <tbody id="t-breakdown-local">
+                    <tr>
+                      <th>출장 여행시간</th>
+                      <td id="t-row-hours">4시간</td>
+                    </tr>
+                    <tr>
+                      <th>정액 여비 <span class="note">4시간 이상 20,000원 / 미만 10,000원</span></th>
+                      <td id="t-row-base">0</td>
+                    </tr>
+                    <tr class="total">
+                      <th>지급액</th>
+                      <td id="t-row-total">0</td>
+                    </tr>
+                  </tbody>
+                  <tbody id="t-breakdown-out" hidden>
+                    <tr>
+                      <th>일비 <span class="note" id="t-out-allowance-unit">1일 25,000원</span></th>
+                      <td id="t-row-allowance">0</td>
+                    </tr>
+                    <tr>
+                      <th>식비 <span class="note">1일 25,000원</span></th>
+                      <td id="t-row-meal">0</td>
+                    </tr>
+                    <tr>
+                      <th>숙박비 <span class="note">지역별 상한 × 숙박일수</span></th>
+                      <td id="t-row-lodging">0</td>
+                    </tr>
+                    <tr class="total">
+                      <th>합계</th>
+                      <td id="t-row-out-total">0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="callout" hidden id="t-out-extra-note" style="margin-bottom:0">
+                <span class="ico" aria-hidden="true">+</span>
+                <span>부득이하게 상한을 넘겨 지출했다면 상한액의 10분의 3까지 추가 지급을 신청할 수 있습니다
+                  (이번 출장 기준 최대 <span id="t-out-extra">0</span>원).</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- [광고 슬롯 ④] 본문 중간 — 탭3 -->
+        <div class="ad-slot ad-slot--inline" aria-hidden="true">광고 영역 · 본문 중간</div>
+
+        <article class="article">
+          <h2>국내 출장 여비, 이렇게 계산합니다</h2>
+
+          <p>
+            공무원 여비는 「공무원 여비 규정」 별표 2의 국내 여비 지급표에 따라 계산합니다.
+            출장지가 근무지 안인지 밖인지에 따라 정액과 실비로 나뉘고, 계산 단위도
+            일비는 <strong>날</strong>, 숙박비는 <strong>밤</strong>으로 다릅니다.
+          </p>
+
+          <h3>근무지 내(관내) 출장 — 시간으로만 나뉩니다</h3>
+          <div class="formula">
+            4시간 이상 = 20,000원<br>
+            4시간 미만 = 10,000원<br>
+            공용차량 이용 시 = 10,000원 감액 (4시간 미만이면 0원)<br>
+            전용차량 배정자 = 지급하지 않음
+          </div>
+          <p>
+            '근무지 내 출장'은 같은 시·군·섬 안에서의 출장이거나 여행거리가 12킬로미터 미만인 출장을 말합니다.
+            시·군 경계를 넘었더라도 12킬로미터가 안 되면 근무지 내 출장으로 처리됩니다.
+          </p>
+          <p>
+            같은 날 4시간 이상 관내 출장을 두 번 이상 다녀도 하루 합계는 2만 원을 넘지 못합니다.
+            출장 시간에 점심시간이 포함되어 있으면 빼지 않고 그대로 계산합니다.
+          </p>
+
+          <h3>근무지 외(관외) 출장 — 일비·식비·숙박비</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>2026년 국내 여비 지급표 (제2호, 4급 이하 일반직)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">금액</th>
+                  <th scope="col">계산 단위</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">일비</th><td>1일 25,000원</td><td>여행일수</td></tr>
+                <tr><th scope="row">식비</th><td>1일 25,000원</td><td>여행일수</td></tr>
+                <tr><th scope="row">숙박비</th><td>서울특별시 100,000원 / 광역시·세종 80,000원 / 그 밖의 지역 70,000원</td><td>숙박일수(1박)</td></tr>
+                <tr><th scope="row">운임</th><td>철도 일반실·선박 2등급·항공·자동차 실비</td><td>실비 정산</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            일비·식비는 계급과 관계없이 같은 금액입니다. 2026년 기준으로는 제1호(고위직)와 제2호 모두
+            일비·식비가 1일 25,000원이고, 차이가 나는 것은 숙박비(제1호는 실비)와 철도·선박 등급입니다.
+          </p>
+          <p>
+            공무용 차량을 이용하는 경우 일비는 <strong>2분의 1</strong>만 지급됩니다. 식비는 감액되지 않습니다.
+            숙박비 상한을 넘겨 지출한 경우에는 상한액의 10분의 3을 넘지 않는 범위에서 추가 지급을
+            신청할 수 있고, 이때는 신용카드 매출전표 등 증거자료를 갖추어 정산해야 합니다.
+          </p>
+
+          <h3>자주 틀리는 부분</h3>
+          <ul>
+            <li><strong>2박 3일이면</strong> 일비·식비는 3일분, 숙박비는 2박분입니다. 여행일수와 숙박일수를 혼동하기 쉽습니다.</li>
+            <li><strong>당일 출장</strong>은 숙박일수가 0이므로 숙박비가 나오지 않습니다.</li>
+            <li><strong>수로여행·항공여행</strong>에는 원칙적으로 숙박비가 지급되지 않습니다(천재지변 등 예외).</li>
+            <li><strong>전용차량 배정자</strong>는 관내 출장 정액 여비를 받지 못합니다.</li>
+            <li><strong>숙박비 상한</strong>은 출장 가는 지역 기준입니다. 근무지 기준이 아닙니다.</li>
+          </ul>
+
+          <h3>자주 묻는 질문</h3>
+          <div class="faq">
+            <details open>
+              <summary>근무지 내 출장비는 얼마인가요?</summary>
+              <div class="answer">
+                <p>
+                  4시간 이상이면 2만 원, 4시간 미만이면 1만 원이 정액으로 지급됩니다.
+                  공용차량을 이용하면 1만 원을 감액하고, 전용차량 배정자에게는 지급하지 않습니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>숙박비는 얼마까지 받을 수 있나요?</summary>
+              <div class="answer">
+                <p>
+                  4급 이하 일반직(제2호)은 서울특별시 10만 원, 광역시·세종 8만 원, 그 밖의 지역 7만 원이
+                  1박당 상한입니다. 상한을 넘겨 지출하면 상한액의 10분의 3까지 추가 지급을 신청할 수 있습니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>일비와 식비는 계급에 따라 다른가요?</summary>
+              <div class="answer">
+                <p>
+                  2026년 기준으로는 다르지 않습니다. 별표 2의 제1호와 제2호 모두 일비·식비가 1일 25,000원입니다.
+                  계급에 따라 달라지는 것은 숙박비와 철도·선박 등급입니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>출장 여비에도 세금이 붙나요?</summary>
+              <div class="answer">
+                <p>
+                  실비 변상 성격의 여비는 원칙적으로 소득세 과세 대상이 아닙니다. 다만 실제 출장과 무관하게
+                  지급된 여비는 과세될 수 있으므로, 출장 명령과 정산 자료를 갖추는 것이 중요합니다.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>계산한 금액과 실제 지급액이 다른 이유는 무엇인가요?</summary>
+              <div class="answer">
+                <p>
+                  운임(철도·항공·자동차)은 실비로 정산되어 이 계산기에 포함되어 있지 않고,
+                  기관별로 공동숙박 감액·추가 지급 기준이 다르게 운용될 수 있기 때문입니다.
+                  정확한 금액은 소속 기관의 여비 업무 담당 부서 기준을 확인하세요.
+                </p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+
+    </div><!-- /#gm-app -->
+
+    <!-- ── 다른 계산기 ─────────────────────────────────────── -->
+    <nav class="next-links" aria-label="다른 계산기">
+      <a href="#salary" data-goto="salary">
+        <strong>봉급·실수령액 계산기</strong>
+        <span>2026년 봉급표로 이번 달 통장에 들어올 금액</span>
+      </a>
+      <a href="#leave" data-goto="leave">
+        <strong>연가보상비 계산기</strong>
+        <span>6월 30일분과 12월 31일 정산액</span>
+      </a>
+      <a href="#travel" data-goto="travel">
+        <strong>출장여비 계산기</strong>
+        <span>관내 정액과 관외 일비·식비·숙박비</span>
+      </a>
+    </nav>
+
+    <!-- ============================================================
+         [광고 슬롯 ⑤] 하단 (푸터 위)
+         애드센스 승인 후 ①번 설명과 같은 방식으로 삽입하세요.
+         ============================================================ -->
+    <div class="ad-slot" aria-hidden="true" style="margin-bottom:0">광고 영역 · 하단</div>
+
+    <noscript>
+      <p class="callout" style="margin-top:20px">
+        <span class="ico" aria-hidden="true">!</span>
+        <span>이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜면 계산 결과가 표시됩니다.</span>
+      </p>
+    </noscript>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">공</span>
+          <span class="brand-name">공무원 계산기<small>2026년 기준 · 무료</small></span>
+        </a>
+        <p>
+          2026년 공무원보수규정 봉급표와 공무원수당 등에 관한 규정, 공무원 여비 규정을 근거로
+          봉급·실수령액, 연가보상비, 국내 출장 여비를 계산합니다. 모든 계산은 사용자의 브라우저에서만
+          이루어지며 입력값이 서버로 전송되지 않습니다.
+        </p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <ul>
+          <li><a href="#salary" data-goto="salary">봉급·실수령액</a></li>
+          <li><a href="#leave" data-goto="leave">연가보상비</a></li>
+          <li><a href="#travel" data-goto="travel">출장여비</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개·면책공고</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 공무원 계산기. 본 사이트는 정부·공공기관과 무관한 개인 운영 정보 제공 사이트입니다.</span>
+      <span>기준: 공무원보수규정(2026.1.2. 개정) · 공무원수당 등에 관한 규정 · 공무원 여비 규정</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
