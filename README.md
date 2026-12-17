@@ -72,7 +72,7 @@ python3 -m http.server 8000
 | `about.html` | `canonical`, `og:url` | 위와 같음 | 실제 도메인 |
 | `sitemap.xml` | `<loc>` 3곳 | 위와 같음 | 실제 도메인 |
 | `robots.txt` | `Sitemap:` | 위와 같음 | 실제 도메인 |
-| `privacy.html`, `about.html` | 문의 이메일 | `help@gongmuwon-calc.pages.dev` | 실제 운영자 이메일 |
+| `privacy.html`, `about.html` | 문의 이메일 | `dm930202@gmail.com` (교체 완료) | (필요 시 변경) |
 | `index.html` | `[광고 슬롯 ①~⑤]` 주석 | `ca-pub-XXXXXXXXXXXXXXXX` | 애드센스 승인 후 본인 ID |
 
 > 도메인을 정하지 않았다면 Cloudflare Pages가 주는 `프로젝트이름.pages.dev` 주소를
@@ -149,8 +149,8 @@ Cloudflare Pages 무료 플랜은 **정적 요청·대역폭 무제한**이라 �
   - 2025년 대비 2026년 인상률 비교 글
   - 지방공무원·경찰·소방·교원 등 직종별 차이 설명
 - [ ] `robots.txt`에서 크롤링을 막지 않는다 (이 시안은 전체 허용)
-- [ ] `sitemap.xml`의 도메인이 실제 도메인과 같다
-- [ ] 문의 이메일이 실제로 수신된다
+- [x] `sitemap.xml`의 도메인이 실제 도메인과 같다
+- [x] 문의 이메일이 실제로 수신된다 (`dm930202@gmail.com`)
 
 ### 6-2. 신청 절차
 
